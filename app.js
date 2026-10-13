@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const VERSION = '0.8.15';
+  const VERSION = '0.8.16';
 
   const EFFORT_SCALE_MAX = 5;
   // The readable labels mirror exactly what the current effort UI shows.
@@ -222,6 +222,23 @@
         ['Plancha lateral derecha', 'Cadera arriba. Mantén el cuerpo alineado durante todo el intervalo.'],
         ['Plancha lateral izquierda', 'Cadera arriba. Mantén el cuerpo alineado durante todo el intervalo.'],
         ['Shoulder taps', 'Plancha alta tocando hombros. Cadera lo más quieta posible.']
+      ]
+    },
+    {
+      name: 'FULL BODY 5 + CORE',
+      subtitle: 'MANCUERNAS · 6 ejercicios · ≈ 19:50 con 4 rondas · recomendadas 3–4',
+      equipment: 'Mancuernas · esterilla opcional',
+      warmup: 60,
+      roundBreak: 30,
+      workDuration: 35,
+      changeDuration: 10,
+      exercises: [
+        ['Sentadillas lentas', 'Baja con control y sube con ritmo, sin rebotes. Si la cadera protesta, cambia este intervalo por puente de glúteo.'],
+        ['Peso muerto rumano', 'Mancuernas cerca de las piernas. Lleva la cadera atrás con la espalda larga y aprieta glúteos al subir.'],
+        ['Flexiones', 'Haz todas las limpias que salgan. Apoya rodillas o eleva las manos si necesitas mantener la técnica.'],
+        ['Press de hombros', 'Empuja las mancuernas arriba con control, manteniendo las costillas recogidas y sin arquear la espalda.'],
+        ['Remo con mancuernas', 'Cadera atrás y espalda estable. Lleva los codos hacia las costillas y controla la bajada.'],
+        ['Dead bug', 'Alterna brazo y pierna contrarios sin despegar la zona lumbar. Muévete con control y sigue respirando.']
       ]
     },
     {

@@ -2,7 +2,7 @@
 
 PWA personal de entrenamiento con dos modos:
 
-- **Fuerza HIIT:** 30 s de trabajo + 10 s de descanso, de 1 a 5 rondas, cuenta atrás 3-2-1, pitidos y voz.
+- **Fuerza HIIT:** intervalos configurados por rutina, de 1 a 5 rondas, cuenta atrás 3-2-1, pitidos y voz.
 - **Bicicleta estática:** sesiones guiadas por bloques con avisos de intensidad y voz.
 
 ## Rutinas incluidas
@@ -16,6 +16,7 @@ PWA personal de entrenamiento con dos modos:
 - Brazos + hombros
 - Push Power
 - Exprés 6
+- FULL BODY 5 + CORE
 
 ### Bici
 - BICI 12 · No negociable

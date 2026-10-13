@@ -1,4 +1,4 @@
-const CACHE = 'hiit-me-baby-v8-16';
+const CACHE = 'hiit-me-baby-v8-17';
 const CORE = [
   './',
   './index.html',
