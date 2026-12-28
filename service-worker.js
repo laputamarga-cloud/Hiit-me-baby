@@ -1,4 +1,4 @@
-const CACHE = 'hiit-me-baby-v9-0';
+const CACHE = 'hiit-me-baby-v9-1';
 const CORE = [
   './kitchen.css',
   './kitchen-data.js',

@@ -28,3 +28,17 @@
 .kc-legacy{border:1px solid var(--border);border-radius:15px;padding:14px;margin-top:16px}.kc-legacy summary{font-size:13px;color:var(--muted);cursor:pointer}.kc-legacy[open] summary{margin-bottom:16px}.kc-open-today{margin-top:8px;width:100%}.kc-today-meal{font-size:14px;color:var(--text)}
 @media (min-width:620px){.kc-days,.kc-recipes{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}.kc-day-open{grid-column:1/-1}.kc-checklist{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start}}
 @media (max-width:370px){.kc-tab{font-size:10px;padding:10px 1px}.kc-stock{flex-wrap:wrap}.kc-stock-actions{margin-left:auto}}
+
+/* Cocina 0.9.1: tres secciones y registro separado del plan. */
+.kc-tabs{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.kc-tab{font-size:14px;min-height:44px}
+.kc-mode-select{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.kc-mode-select .kc-chip{min-height:42px;font-size:13px;border-radius:12px}
+#kitchenRoot .kc-mode-description{margin:0;color:var(--muted);font-size:13px}
+.kc-habitual{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:12px;border:1px solid var(--border);border-radius:14px;background:var(--panel)}.kc-habitual>div{min-width:0;display:grid;gap:4px}.kc-habitual strong{font-size:12px;color:var(--muted)}.kc-habitual span{font-size:14px;line-height:1.35;overflow-wrap:anywhere}
+.kc-record-heading h3{font-size:16px!important}.kc-day-title{cursor:default;padding:12px 14px}.kc-day-title .kc-recorded{font-size:11px;font-weight:650;color:var(--kc-accent);background:var(--kc-soft);padding:4px 8px;border-radius:999px}
+.kc-record-button{display:flex;align-items:center;justify-content:space-between;text-align:left;background:var(--kc-soft);color:var(--kc-accent);border:0;border-radius:10px;padding:9px 10px;min-height:39px;font-size:12px;font-weight:750;margin:4px 0;cursor:pointer}.kc-record-button span{font-size:18px}
+.kc-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}.kc-other-days{display:grid;gap:12px}.kc-other-days>div>strong{display:block;color:var(--kc-accent);margin-bottom:4px}.kc-settings label+label{margin-top:12px}.kc-settings>.kc-actions{margin-bottom:12px}
+.kc-recipe-compact{grid-template-columns:minmax(0,1fr) 12px;min-height:60px;padding:10px 12px}.kc-recipe-compact strong{font-size:14px}
+.kc-prep-list{margin:0;padding:2px 0 2px 26px;display:grid;gap:12px}.kc-prep-list li{padding-left:5px;font-size:14px;line-height:1.5}.kc-prep-list li::marker{font-weight:750;color:var(--kc-accent)}.kc-prep-list p{font-size:13px;color:var(--muted)}
+.kc-apple{justify-self:start;margin-top:-6px;min-height:36px}
+@media(min-width:620px){.kc-other-days{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:370px){.kc-tab{font-size:13px}.kc-habitual{gap:8px;padding:10px}}
