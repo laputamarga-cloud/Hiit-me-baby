@@ -1,5 +1,8 @@
-const CACHE = 'hiit-me-baby-v8-18';
+const CACHE = 'hiit-me-baby-v9-0';
 const CORE = [
+  './kitchen.css',
+  './kitchen-data.js',
+  './kitchen.js',
   './images/exercises/zancadas-atras.webp',
   './images/exercises/tijeras-abdominales.webp',
   './images/exercises/flexion-pared.webp',

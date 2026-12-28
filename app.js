@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const VERSION = '0.8.18';
+  const VERSION = '0.9.0';
 
   const EFFORT_SCALE_MAX = 5;
   // The readable labels mirror exactly what the current effort UI shows.
@@ -987,10 +987,7 @@
       const matchedPlanIndices=new Set(rec?.matchedIndices||[]);
       els.todayWeekPlan.innerHTML=(rec?.plan||[]).map((item,index)=>{const done=matchedPlanIndices.has(index);return `<div class="plan-item${done?' done':''}"><span class="plan-index">${index+1}</span><div><strong>${item.mode==='bike'?'🚲':'🔥'} ${item.routine}</strong><span>${item.label||(item.mode==='bike'?'Cardio guiado':'Fuerza guiada')}</span></div><em>${done?'✓':'·'}</em></div>`;}).join('')||'<p class="muted">Todavía no hay sesiones calculadas.</p>';
 
-      const energy=estimateEnergy();
-      if(profile.nutritionMode==='off')els.todayNutritionSummary.innerHTML='<p class="muted">Seguimiento pausado. Perfecto: no vas a convertir cada plato en una hoja de Excel. Si algún día quieres datos, lo activas desde PERFIL.</p>';
-      else if(energy){const target=energy.target?`${energy.target[0]}–${energy.target[1]} kcal`:'Sin objetivo automático';els.todayNutritionSummary.innerHTML=`<div class="nutrition-kpis"><div><strong>${target}</strong><span>rango orientativo</span></div><div><strong>${energy.protein[0]}–${energy.protein[1]} g</strong><span>proteína orientativa</span></div><div><strong>${nutritionModeLabel(profile.nutritionMode)}</strong><span>seguimiento</span></div></div>`;}
-      else els.todayNutritionSummary.innerHTML='<p class="muted">Has elegido no calcular calorías. El módulo puede seguir sirviendo para auditorías puntuales y sensaciones.</p>';
+      window.HMBKitchen?.renderToday();
 
       const review=nextReviewDate(),days=Math.max(0,Math.ceil((review-new Date())/86400000));
       els.todayReview.innerHTML=`<strong>🔎 Próxima revisión del plan</strong><p>${new Intl.DateTimeFormat('es-ES',{weekday:'long',day:'numeric',month:'long'}).format(review)} · en ${days} día${days===1?'':'s'}.</p><small>Revisamos semanas, no numeritos con complejo de protagonista. Un peso suelto no manda aquí.</small>`;
@@ -1009,7 +1006,7 @@
         els.openRecommendation.hidden=true;
       }
       els.todayWeekPlan.innerHTML=fallbackPlan.map((item,index)=>`<div class="plan-item"><span class="plan-index">${index+1}</span><div><strong>${item.mode==='bike'?'🚲':'🔥'} ${item.routine}</strong><span>${item.label||(item.mode==='bike'?'Cardio guiado':'Fuerza guiada')}</span></div><em>·</em></div>`).join('');
-      els.todayNutritionSummary.innerHTML='<p class="muted">La orientación de alimentación volverá a mostrarse cuando el perfil quede reparado.</p>';
+      window.HMBKitchen?.renderToday();
       els.todayReview.innerHTML='<strong>🔧 Perfil antiguo detectado</strong><p>Puedes entrenar mientras lo arreglamos. Si quieres dejarlo limpio, entra en PERFIL y revisa el cuestionario.</p>';
     }
   }
@@ -1167,7 +1164,7 @@
     if(onboardingRequired){openOnboarding(false);return;}if(section!=='profile')previousSection=section;section=nextSection;
     const panels={today:els.todayPanel,training:els.trainingPanel,progress:els.progressPanel,nutrition:els.nutritionPanel,profile:els.profilePanel};Object.entries(panels).forEach(([key,panel])=>{if(panel)panel.hidden=key!==section;});
     [['today',els.todayTab],['training',els.trainingTab],['progress',els.progressTab],['nutrition',els.nutritionTab],['profile',els.profileTab]].forEach(([key,button])=>button?.classList.toggle('active',key===section));
-    if(section==='today')renderToday();if(section==='training')renderLibrary();if(section==='progress')renderProgress();if(section==='nutrition')renderNutrition();if(section==='profile')renderProfile();
+    if(section==='today')renderToday();if(section==='training')renderLibrary();if(section==='progress')renderProgress();if(section==='nutrition'){window.HMBKitchen?.render();renderNutrition();}if(section==='profile')renderProfile();
   }
   function startAudit(){
     if(!profile)return;if(profile.activeAudit&&parseLocalDate(profile.activeAudit.end)>=parseLocalDate(isoToday())){if(!window.confirm('¿Reiniciar la auditoría actual y empezar cinco días nuevos? Los check-ins anteriores no se borrarán.'))return;}
@@ -1918,11 +1915,11 @@
 
   function exportProgress() {
     const exportData={...progressData,workouts:progressData.workouts.map(withEffortMetadata)};
-    const payload={app:'Hiit Me Baby',version:VERSION,exportedAt:new Date().toISOString(),profile,...exportData};
+    const payload={app:'Hiit Me Baby',version:VERSION,exportedAt:new Date().toISOString(),profile,...exportData,kitchen:window.HMBKitchen?.exportData()};
     const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=`hiit-me-baby-datos-${isoToday()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(url),500);flash('Copia de tus datos creada.');
   }
   async function importProgress(file) {
-    try{const parsed=JSON.parse(await file.text());if(!Array.isArray(parsed.measurements)||!Array.isArray(parsed.workouts)||!Array.isArray(parsed.marks))throw new Error('Formato');progressData={measurements:parsed.measurements,workouts:parsed.workouts.map(withEffortMetadata),marks:parsed.marks,nutrition:Array.isArray(parsed.nutrition)?parsed.nutrition:[]};if(parsed.profile&&typeof parsed.profile==='object'){profile=parsed.profile;saveProfile();els.mainTabs.hidden=false;}saveProgress();renderProgress();if(profile){renderToday();renderNutrition();populateProfileForm();}flash('Datos importados.');}catch(_){flash('No he podido leer ese archivo.');}
+    try{const parsed=JSON.parse(await file.text());if(!Array.isArray(parsed.measurements)||!Array.isArray(parsed.workouts)||!Array.isArray(parsed.marks))throw new Error('Formato');progressData={measurements:parsed.measurements,workouts:parsed.workouts.map(withEffortMetadata),marks:parsed.marks,nutrition:Array.isArray(parsed.nutrition)?parsed.nutrition:[]};if(parsed.profile&&typeof parsed.profile==='object'){profile=parsed.profile;saveProfile();els.mainTabs.hidden=false;}saveProgress();renderProgress();if(profile){renderToday();renderNutrition();populateProfileForm();}if(parsed.kitchen)window.HMBKitchen?.importData(parsed.kitchen);flash('Datos importados.');}catch(_){flash('No he podido leer ese archivo.');}
   }
 
   els.todayTab.addEventListener('click',()=>setSection('today'));

@@ -4,11 +4,12 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#111111">
-  <meta name="description" content="Entrenamiento guiado, objetivos, progreso y orientación de alimentación opcional.">
+  <meta name="description" content="Entrenamiento guiado, progreso y organización de cocina semanal.">
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="icon" href="./icons/icon-192.png">
   <link rel="apple-touch-icon" href="./icons/icon-192.png">
   <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./kitchen.css">
   <title>Hiit Me Baby</title>
 </head>
 <body>
@@ -194,7 +195,7 @@
         <button class="tab active" id="todayTab" type="button">HOY</button>
         <button class="tab" id="trainingTab" type="button">ENTRENAR</button>
         <button class="tab" id="progressTab" type="button">PROGRESO</button>
-        <button class="tab" id="nutritionTab" type="button">ALIMENTACIÓN</button>
+        <button class="tab" id="nutritionTab" type="button">COCINA</button>
         <button class="tab" id="profileTab" type="button">PERFIL</button>
       </nav>
 
@@ -218,8 +219,8 @@
           <div id="todayWeekPlan" class="plan-list"></div>
         </section>
         <section class="progress-card">
-          <p class="eyebrow">ALIMENTACIÓN</p>
-          <h3>Orientación, no policía</h3>
+          <p class="eyebrow">COCINA</p>
+          <h3>Mi cocina</h3>
           <div id="todayNutritionSummary"></div>
         </section>
         <section id="todayReview" class="due-card"></section>
@@ -307,6 +308,8 @@
       </section>
 
       <section id="nutritionPanel" class="nutrition-panel" hidden>
+        <section id="kitchenRoot" aria-label="Mi cocina"></section>
+        <details class="kc-legacy"><summary>Orientación de alimentación anterior (opcional)</summary>
         <div class="section-heading"><div><p class="eyebrow">ALIMENTACIÓN</p><h2>Lo justo para ayudarte</h2></div><span id="nutritionModePill" class="local-pill"></span></div>
         <section id="energyEstimate" class="hero-plan"></section>
         <section id="nutritionGuidance" class="due-card"></section>
@@ -330,6 +333,7 @@
           <p class="eyebrow">FOTO DE COMIDA</p><h3>No fingimos magia</h3>
           <p class="muted">El análisis automático de una foto necesita un servicio externo de IA y una base nutricional. No está activado todavía; cuando entre, deberá mostrar estimaciones corregibles y no tratar una foto como una medición exacta.</p>
         </section>
+      </details>
       </section>
 
       <section id="profilePanel" class="profile-panel" hidden>
@@ -372,6 +376,8 @@
       <div class="complete-actions"><button id="confirmWorkoutBtn" class="primary-button" type="button">GUARDAR ENTRENAMIENTO</button><button id="discardWorkoutBtn" class="secondary-button" type="button">NO REGISTRAR</button><button id="backBtn" class="primary-button" type="button" hidden>VOLVER</button></div>
     </section>
   </main>
+  <script src="./kitchen-data.js" defer></script>
+  <script src="./kitchen.js" defer></script>
   <script src="./app.js" defer></script>
 </body>
 </html>
