@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const VERSION = '0.8.17';
+  const VERSION = '0.8.18';
 
   const EFFORT_SCALE_MAX = 5;
   // The readable labels mirror exactly what the current effort UI shows.
@@ -431,6 +431,12 @@
   // Biblioteca visual completa: todas las rutinas de fuerza usan la misma mujer y el mismo estilo.
   // Las imágenes van incrustadas como WebP para que funcionen también sin conexión.
   const EXERCISE_IMAGES = {
+    "zancadas-atras": "./images/exercises/zancadas-atras.webp",
+    "tijeras-abdominales": "./images/exercises/tijeras-abdominales.webp",
+    "flexion-pared": "./images/exercises/flexion-pared.webp",
+    "rodilla-codo": "./images/exercises/rodilla-codo.webp",
+    "gluteo-de-pie": "./images/exercises/gluteo-de-pie.webp",
+    "plancha-pared-hombro": "./images/exercises/plancha-pared-hombro.webp",
     "sentadilla-lenta": "./images/exercises/sentadilla-lenta.webp",
     "dead-bug-combo": "./images/exercises/dead-bug-combo.webp",
     "bird-dog-combo": "./images/exercises/bird-dog-combo.webp",
@@ -470,6 +476,14 @@
   };
 
   const IMAGE_KEY = {
+    "Zancadas atrás alternas": "zancadas-atras",
+    "Zancada atrás derecha": "zancadas-atras",
+    "Zancada atrás izquierda": "zancadas-atras",
+    "Abdominales de tijera": "tijeras-abdominales",
+    "Flexiones inclinadas en pared": "flexion-pared",
+    "Rodilla a codo contrario": "rodilla-codo",
+    "Patadas de glúteo de pie": "gluteo-de-pie",
+    "Plancha inclinada con toque de hombros": "plancha-pared-hombro",
     "Flexiones": "flexiones",
     "Puente de glúteo": "puente-gluteo",
     "Remo con mancuernas": "remo-mancuernas",
