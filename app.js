@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const VERSION = '0.8.16';
+  const VERSION = '0.8.17';
 
   const EFFORT_SCALE_MAX = 5;
   // The readable labels mirror exactly what the current effort UI shows.
@@ -313,6 +313,40 @@
         ['Plancha lateral izquierda', 'Apoyo izquierdo. Mantén la cadera elevada y el cuerpo alineado.'],
         ['Puente marchado', 'Solo si el gemelo está completamente tranquilo. Si avisa, haz otro puente normal empujando con los talones.'],
         ['Shoulder taps', 'Toca el hombro contrario sin balancear la cadera. Apoya las rodillas si hace falta.']
+      ]
+    },
+    {
+      name: 'BÁSICOS SUELO',
+      subtitle: 'CALISTENIA · 6 ejercicios · recomendadas 1–3 rondas',
+      equipment: 'Solo peso corporal · esterilla opcional',
+      warmup: 30,
+      roundBreak: 30,
+      workDuration: 35,
+      changeDuration: 10,
+      exercises: [
+        ['Sentadillas lentas', 'Baja solo hasta donde estés cómoda y sube con control.'],
+        ['Flexiones', 'Con técnica limpia; apoya rodillas o eleva las manos si hace falta.'],
+        ['Zancadas atrás alternas', 'Alterna piernas con un paso estable y sin forzar la rodilla.'],
+        ['Abdominales de tijera', 'Alterna las piernas sin arquear la espalda; flexiona las rodillas si lo necesitas.'],
+        ['Puente de glúteo', 'Sube la pelvis empujando con los talones y aprieta glúteos arriba.'],
+        ['Plancha', 'Abdomen activo y respiración continua. Apoya rodillas si lo necesitas.']
+      ]
+    },
+    {
+      name: 'BÁSICOS DE PIE',
+      subtitle: 'CALISTENIA · 6 ejercicios · espacio mínimo · recomendadas 1–3 rondas',
+      equipment: 'Solo peso corporal · pared o apoyo firme · sin esterilla',
+      warmup: 30,
+      roundBreak: 30,
+      workDuration: 35,
+      changeDuration: 10,
+      exercises: [
+        ['Sentadillas lentas', 'Baja solo hasta donde estés cómoda y sube con control.'],
+        ['Flexiones inclinadas en pared', 'Apoya las manos en una pared firme a la altura del pecho; flexiona codos y vuelve a empujar manteniendo el cuerpo alineado.'],
+        ['Rodilla a codo contrario', 'Eleva una rodilla hacia el codo contrario. Alterna lados sin tirones ni perder el equilibrio.'],
+        ['Patadas de glúteo de pie', 'Apóyate en la pared si lo necesitas. Lleva una pierna hacia atrás sin arquear la espalda y alterna.'],
+        ['Zancadas atrás alternas', 'Da un paso corto hacia atrás y alterna. Si falta espacio, haz sentadilla de pared a una altura cómoda.'],
+        ['Plancha inclinada con toque de hombros', 'Manos en una pared firme, cuerpo alineado. Toca el hombro contrario alternando manos sin girar el tronco.']
       ]
     }
   ];
