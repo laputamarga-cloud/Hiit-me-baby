@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const VERSION = '0.9.1';
+  const VERSION = '0.9.2';
 
   const EFFORT_SCALE_MAX = 5;
   // The readable labels mirror exactly what the current effort UI shows.
@@ -348,6 +348,40 @@
         ['Zancadas atrás alternas', 'Da un paso corto hacia atrás y alterna. Si falta espacio, haz sentadilla de pared a una altura cómoda.'],
         ['Plancha inclinada con toque de hombros', 'Manos en una pared firme, cuerpo alineado. Toca el hombro contrario alternando manos sin girar el tronco.']
       ]
+    },
+    {
+      name: 'FULL BODY · Combinada con mancuernas',
+      subtitle: '6 ejercicios · sin saltos · 1–5 rondas · 2–3 para empezar',
+      equipment: 'Mancuernas · esterilla opcional',
+      warmup: 60,
+      roundBreak: 30,
+      workDuration: 35,
+      changeDuration: 10,
+      exercises: [
+        ['Sentadilla + press de hombros', 'Mancuernas a los hombros. Baja hasta una altura cómoda, vuelve a ponerte de pie y solo entonces empuja arriba. Baja las mancuernas antes de repetir.'],
+        ['Peso muerto rumano + remo', 'Cadera atrás con rodillas suaves y espalda neutra. Desde la bisagra, lleva los codos a las costillas. Baja las mancuernas y vuelve a erguirte.'],
+        ['Flexión + toque de hombro', 'Haz una flexión controlada y después toca el hombro contrario. Alterna lados. Adapta con apoyo elevado si lo necesitas.'],
+        ['Zancada atrás + curl de bíceps', 'Paso corto atrás, baja de forma cómoda y vuelve a estar de pie antes del curl. Alterna piernas. Si la rodilla molesta, haz solo el curl de pie.'],
+        ['Puente marchado', 'Empuja con los talones y eleva la pelvis. Alterna los pies sin balancearte; si el gemelo molesta, haz un puente normal.'],
+        ['Dead bug: codo y rodilla → extensión', 'Acerca codo y rodilla contrarios y extiéndelos lentamente sin arquear la espalda. Alterna lados.']
+      ]
+    },
+    {
+      name: 'COMBINADA DE PIE',
+      subtitle: '6 ejercicios · sin material ni esterilla · espacio mínimo · sin saltos',
+      equipment: 'Solo peso corporal · pared firme · sin esterilla',
+      warmup: 60,
+      roundBreak: 30,
+      workDuration: 30,
+      changeDuration: 10,
+      exercises: [
+        ['Sentadilla + alcance arriba', 'Sentadilla a una altura cómoda; al volver a estar de pie, lleva ambos brazos arriba sin arquear la espalda.'],
+        ['Flexión en pared + toque de hombro', 'Manos en una pared firme. Flexiona y empuja; con el cuerpo alineado, toca el hombro contrario. Alterna manos.'],
+        ['Bisagra de cadera + rodillazo alterno', 'Lleva la cadera atrás, espalda neutra. Al subir, eleva una rodilla con control. Alterna lados; usa la pared si necesitas equilibrio.'],
+        ['Zancadas atrás alternas', 'Paso corto hacia atrás y vuelve. No fuerces el recorrido; si molesta la rodilla, prescinde del intervalo o haz una bisagra suave.'],
+        ['Patadas de glúteo de pie', 'Apóyate en la pared, lleva una pierna hacia atrás sin arquear la espalda. Alterna despacio.'],
+        ['Rodilla a codo contrario', 'Eleva una rodilla hacia el codo contrario sin tirones. Mantén la estabilidad y alterna.']
+      ]
     }
   ];
 
@@ -425,12 +459,27 @@
         [180, 'Medio-duro', 'Último empujón.'],
         [120, 'Fácil', 'Vuelta a la calma.']
       ]
+    },
+    {
+      name: 'BICI 12 · Suave',
+      subtitle: '12 min · vuelta al hábito o día de poca energía',
+      blocks: [
+        [180, 'Fácil', 'Calienta con muy poca resistencia.'],
+        [360, 'Fácil', 'Pedalea a un ritmo que te permita hablar con comodidad.'],
+        [180, 'Fácil', 'Reduce el ritmo y termina sin forzar.']
+      ]
     }
   ];
 
   // Biblioteca visual completa: todas las rutinas de fuerza usan la misma mujer y el mismo estilo.
   // Las imágenes van incrustadas como WebP para que funcionen también sin conexión.
   const EXERCISE_IMAGES = {
+    "sentadilla-press": "./images/exercises/sentadilla-press.webp",
+    "rumano-remo": "./images/exercises/rumano-remo.webp",
+    "zancada-curl": "./images/exercises/zancada-curl.webp",
+    "sentadilla-alcance": "./images/exercises/sentadilla-alcance.webp",
+    "flexion-pared-toque": "./images/exercises/flexion-pared-toque.webp",
+
     "zancadas-atras": "./images/exercises/zancadas-atras.webp",
     "tijeras-abdominales": "./images/exercises/tijeras-abdominales.webp",
     "flexion-pared": "./images/exercises/flexion-pared.webp",
@@ -476,6 +525,12 @@
   };
 
   const IMAGE_KEY = {
+    "Sentadilla + press de hombros": "sentadilla-press",
+    "Peso muerto rumano + remo": "rumano-remo",
+    "Zancada atrás + curl de bíceps": "zancada-curl",
+    "Sentadilla + alcance arriba": "sentadilla-alcance",
+    "Flexión en pared + toque de hombro": "flexion-pared-toque",
+
     "Zancadas atrás alternas": "zancadas-atras",
     "Zancada atrás derecha": "zancadas-atras",
     "Zancada atrás izquierda": "zancadas-atras",
@@ -806,7 +861,7 @@
     return {bmr:round25(bmr),maintenance,target,protein,note,weight,tdee:round25(tdee),bmi};
   }
 
-  function buildWeeklyPlan(source=profile) {
+  function buildBaseWeeklyPlan(source=profile) {
     if(!source) return [];
     const e=(modeName,routine,day=null,label='')=>({mode:modeName,routine,day,label});
     const equipment=Array.isArray(source.equipment)?source.equipment:[];
@@ -863,6 +918,110 @@
     return out.slice(0,Math.max(2,Math.min(5,Number(source.days)||4)));
   }
 
+  // El plan se calcula con el historial anterior al lunes: no cambia de nombre
+  // mientras se cumple la semana. La dosis de hoy sí puede adaptarse al registro reciente.
+  function trainingHistory(workouts, cutoff, inclusive=false){
+    return (Array.isArray(workouts)?workouts:[]).filter(w=>w && /^\d{4}-\d{2}-\d{2}$/.test(w.date||'') && (inclusive?w.date<=cutoff:w.date<cutoff) && workoutMode(w))
+      .sort((a,b)=>String(b.timestamp||b.date).localeCompare(String(a.timestamp||a.date)));
+  }
+  function effortOutOfFive(w){
+    if(w?.effort==null||w.effort==='')return null;
+    const n=Number(w.effort),max=Number(w.effortScaleMax||5);
+    return Number.isFinite(n)&&max>0&&n>=1&&n<=max?n/max*5:null;
+  }
+  function trainingGap(history,now){
+    return history.length?Math.max(0,Math.round((parseLocalDate(isoToday(now))-parseLocalDate(history[0].date))/86400000)):Infinity;
+  }
+  function strengthEligible(routine,source){
+    const equipment=source.equipment||[],material=routine.equipment.toLowerCase();
+    if(material.includes('mancuernas')&&!equipment.includes('dumbbells'))return false;
+    if(material.includes('silla')&&!equipment.includes('chair'))return false;
+    // Si no hay esterilla se priorizan las rutinas íntegramente de pie.
+    if(!equipment.includes('mat')&&!material.includes('sin esterilla'))return false;
+    return strengthDurationSeconds(routine,1)<=Math.max(5,Number(source.sessionMinutes)||20)*60;
+  }
+  function strengthDose(routine,source,history,now){
+    const maxMinutes=Math.max(5,Number(source.sessionMinutes)||20);
+    const cap=[1,2,3,4,5].filter(n=>strengthDurationSeconds(routine,n)<=maxMinutes*60).pop()||1;
+    const recent=history.filter(w=>workoutMode(w)==='strength');
+    const gap=trainingGap(recent,now);
+    const same=recent.filter(w=>w.routine===routine.name&&Number.isInteger(Number(w.rounds))&&Number(w.rounds)>=1&&Number(w.rounds)<=5);
+    const latest=same[0],lastRounds=latest?Number(latest.rounds):2;
+    const lastEffort=effortOutOfFive(latest),recentEffort=effortOutOfFive(recent[0]);
+    let count=lastRounds,reason='Mantén una dosis conocida. La técnica y la recuperación mandan.';
+    if(gap>=14){count=1;reason='Vuelta tras una pausa: una ronda tranquila para retomar.';}
+    else if(recentEffort!==null&&recentEffort>=4){count=Math.max(1,Math.min(2,lastRounds-1));reason='La última sesión de fuerza fue exigente: hoy proponemos menos carga.';}
+    else if(!latest||trainingGap(same,now)>35){count=Number(recent[0]?.rounds)===1?1:2;reason='Rutina nueva o poco reciente: empieza con una dosis corta y valora cómo te quedas.';}
+    else if(lastEffort!==null&&lastEffort>=4){count=Math.max(1,lastRounds-1);reason='La última vez que hiciste esta rutina fue exigente: reduce una ronda.';}
+    else if(source.energyTrend!=='decreasing'&&lastRounds<cap&&same.length>=2
+      && trainingGap(same.slice(1),now)<=35
+      && same.slice(0,2).every(w=>Number(w.rounds)===lastRounds&&effortOutOfFive(w)!==null&&effortOutOfFive(w)<=2)){
+      count=lastRounds+1;reason='Dos sesiones comparables con esfuerzo bajo: puedes probar una ronda más solo si estás recuperada.';
+    }
+    else if(lastEffort===null){reason='Falta valorar el esfuerzo: no subimos rondas sin ese dato.';}
+    if(source.energyTrend==='decreasing'&&count>2){count=2;reason='Priorizamos conservar energía: dos rondas como propuesta.';}
+    if(count>cap){count=cap;reason='Ajustamos las rondas a tu tiempo disponible.';}
+    count=Math.max(1,Math.min(cap,count));
+    return {rounds:count,minutes:Math.ceil(strengthDurationSeconds(routine,count)/60),reason};
+  }
+  function bikeDose(routine,history,now){
+    const recent=history.filter(w=>workoutMode(w)==='bike');
+    let reason='Ritmo sostenible, sin obligación de aumentar la resistencia.';
+    if(routine.name==='BICI 12 · Suave')reason='Rodaje fácil para retomar o cuidar la energía.';
+    else if(routine.name==='BICI 20 · Intervalos')reason='Alterna ritmos solo si estás recuperada; puedes mantenerlos suaves.';
+    if(trainingGap(recent,now)<14&&effortOutOfFive(recent[0])>=4)reason='La última bici fue exigente: mantén esta sesión suave o elige BICI 12 · Suave.';
+    return {rounds:null,minutes:Math.ceil(routine.blocks.reduce((sum,b)=>sum+b[0],0)/60),reason};
+  }
+  function buildWeeklyPlan(source=profile,now=new Date(),records=source===profile?progressData.workouts:[]){
+    if(!source)return [];
+    const monday=new Date(now);monday.setDate(monday.getDate()-((monday.getDay()+6)%7));
+    const prior=trainingHistory(records,isoToday(monday));
+    const base=buildBaseWeeklyPlan(source),gear=source.equipment||[],budget=(Number(source.sessionMinutes)||20)*60;
+    const eligible=STRENGTH.filter(r=>strengthEligible(r,source));
+    const getStrength=name=>eligible.find(r=>r.name===name);
+    const anchorNames=gear.includes('dumbbells')
+      ? ['FULL BODY 5 + CORE','Full Body A','Full Body B','Exprés 6','BÁSICOS SUELO','BÁSICOS DE PIE']
+      : ['Fuerza P1 · Cuerpo completo','BÁSICOS SUELO','BÁSICO 6 · Moverse y ya','BÁSICOS DE PIE'];
+    const anchor=prior.find(w=>anchorNames.includes(w.routine)&&getStrength(w.routine)&&trainingGap([w],monday)<=35)?.routine
+      ||anchorNames.find(name=>getStrength(name))||eligible[0]?.name;
+    const rotation=['FULL BODY · Combinada con mancuernas','COMBINADA DE PIE','Fuerza P4 · Combinada','Fuerza P2 · Cuerpo completo','Fuerza P3 · Core + estabilidad','Upper + Core + Glúteo','FULL BODY 5 + CORE','BÁSICOS SUELO','BÁSICOS DE PIE'];
+    let strengthIndex=0,bikeIndex=0;const used=new Set();
+    const previousBike=prior.filter(w=>workoutMode(w)==='bike');
+    const lastBikeEffort=effortOutOfFive(previousBike[0]);
+    const bikeReady=trainingGap(previousBike,monday)<14&&lastBikeEffort!==null&&lastBikeEffort<=3&&Number(previousBike[0]?.minutes)>=12;
+    const intervalReady=bikeReady&&Number(previousBike[0]?.minutes)>=20;
+    return base.map(item=>{
+      if(item.mode==='bike'&&gear.includes('bike')){
+        const available=BIKE.filter(r=>r.blocks.reduce((sum,b)=>sum+b[0],0)<=budget);
+        const gentle=available.find(r=>r.name==='BICI 12 · Suave')||available[0]||BIKE.find(r=>r.name==='BICI 12 · Suave');
+        const baseBike=available.find(r=>r.name==='BICI 20 · Base')||gentle;
+        const interval=available.find(r=>r.name==='BICI 20 · Intervalos')||baseBike;
+        const index=bikeIndex++;
+        const routine=!bikeReady?gentle:source.energyTrend==='decreasing'?(index===0?baseBike:gentle):index%2===0?baseBike:intervalReady?interval:baseBike;
+        return {...item,routine:routine.name,label:(Number.isInteger(item.day)?WEEKDAYS[item.day]+' · ':'')+'Cardio sostenible',...bikeDose(routine,prior,monday)};
+      }
+      const index=strengthIndex++;
+      const pool=rotation.filter(name=>getStrength(name)&&!used.has(name)&&name!==anchor);
+      // No repetir siempre la misma alternativa: las menos recientes entran primero.
+      pool.sort((a,b)=>(prior.find(w=>w.routine===a)?.date||'').localeCompare(prior.find(w=>w.routine===b)?.date||''));
+      const chosen=index===0?anchor:pool[0]||anchor;
+      const routine=getStrength(chosen)||STRENGTH.find(r=>r.name==='BÁSICOS DE PIE');
+      used.add(routine.name);
+      return {...item,mode:'strength',routine:routine.name,label:(Number.isInteger(item.day)?WEEKDAYS[item.day]+' · ':'')+(index===0?'Referencia de progreso':'Variedad de fuerza'),...strengthDose(routine,source,prior,monday)};
+    });
+  }
+  function recommendationDose(item,source=profile,now=new Date()){
+    if(!item||!source)return item;
+    const history=trainingHistory(progressData.workouts,isoToday(now),true);
+    if(item.mode==='strength'){
+      const routine=STRENGTH.find(r=>r.name===item.routine);
+      return routine?{...item,...strengthDose(routine,source,history,now)}:item;
+    }
+    const last=history.find(w=>workoutMode(w)==='bike');
+    const routine=(last&&effortOutOfFive(last)>=4||trainingGap(history.filter(w=>workoutMode(w)==='bike'),now)>=14)
+      ?BIKE.find(r=>r.name==='BICI 12 · Suave'):BIKE.find(r=>r.name===item.routine);
+    return routine?{...item,routine:routine.name,...bikeDose(routine,history,now)}:item;
+  }
   function weekStartDate(){const d=new Date();d.setHours(0,0,0,0);d.setDate(d.getDate()-((d.getDay()+6)%7));return d;}
   function workoutsThisWeek(){const start=weekStartDate();return progressData.workouts.filter((w)=>parseLocalDate(w.date)>=start).sort((a,b)=>String(a.timestamp||a.date).localeCompare(String(b.timestamp||b.date)));}
   function workoutMode(workout){
@@ -875,7 +1034,8 @@
     const matched=new Set();
     workouts.forEach((workout)=>{
       const modeName=workoutMode(workout);if(!modeName)return;
-      let index=plan.findIndex((item,i)=>!matched.has(i)&&item.mode===modeName&&item.routine===workout.routine);
+      let index=plan.findIndex((item,i)=>!matched.has(i)&&item.mode===modeName&&Number.isInteger(item.day)&&item.day===parseLocalDate(workout.date).getDay());
+      if(index<0)index=plan.findIndex((item,i)=>!matched.has(i)&&item.mode===modeName&&item.routine===workout.routine);
       if(index<0)index=plan.findIndex((item,i)=>!matched.has(i)&&item.mode===modeName);
       if(index>=0)matched.add(index);
     });
@@ -891,9 +1051,9 @@
       const todayIndex=plan.findIndex((item)=>item.day===todayDay);
       if(todayIndex<0)return {plan,done:match.done,matchedIndices:match.matchedIndices,nextIndex:-1,item:null,rest:true,restReason:'planned'};
       if(match.matchedIndices.includes(todayIndex))return {plan,done:match.done,matchedIndices:match.matchedIndices,nextIndex:-1,item:null,rest:true,restReason:'done'};
-      return {plan,done:match.done,matchedIndices:match.matchedIndices,nextIndex:todayIndex,item:plan[todayIndex],rest:false};
+      return {plan,done:match.done,matchedIndices:match.matchedIndices,nextIndex:todayIndex,item:recommendationDose(plan[todayIndex]),rest:false};
     }
-    return {plan,done:match.done,matchedIndices:match.matchedIndices,nextIndex:match.nextIndex,item:match.nextIndex>=0?plan[match.nextIndex]:null,rest:false};
+    return {plan,done:match.done,matchedIndices:match.matchedIndices,nextIndex:match.nextIndex,item:match.nextIndex>=0?recommendationDose(plan[match.nextIndex]):null,rest:false};
   }
   function horizonDate(){if(!profile)return null;const d=parseLocalDate(profile.goalStartedAt||profile.createdAt||isoToday());d.setMonth(d.getMonth()+(Number(profile.timeframe)||3));return Number.isNaN(d.getTime())?parseLocalDate(isoToday()):d;}
   function nextReviewDate(){if(!profile)return null;const start=parseLocalDate(profile.goalStartedAt||profile.createdAt||isoToday()),now=new Date();now.setHours(12,0,0,0);let r=new Date(start);let guard=0;while(r<=now&&guard<240){r.setDate(r.getDate()+28);guard++;}return Number.isNaN(r.getTime())?new Date(now.getTime()+28*86400000):r;}
@@ -908,6 +1068,7 @@
       ? 'Entrenamiento de hoy hecho. Recupera: sumar por sumar no mejora el plan.'
       : 'Hoy toca descanso. La energía también se entrena protegiéndola: paseo o movilidad suave solo si te apetece.';
     if(!rec.item)return `Bien. ${rec.plan.length}/${rec.plan.length}. Sin confeti: has hecho lo que dijiste que ibas a hacer. La semana que viene, repetimos.`;
+    if(rec.item.reason)return `${rec.item.rounds?rec.item.rounds+' ronda'+(rec.item.rounds===1?'':'s')+' · ':''}≈ ${rec.item.minutes} min. ${rec.item.reason} ${rec.item.mode==='strength'?'Puedes cambiar las rondas antes de empezar.':''}`;
     if(profile?.energyTrend==='decreasing'&&rec.item.routine==='Upper + Core + Glúteo')return `${WEEKDAYS[rec.item.day]||'Hoy'}: menos batería y las piernas ya tienen bastante con la bici. Elige 2 o 3 rondas limpias; si el gemelo avisa, cambia el puente marchado por otro puente normal.`;
     if(profile?.energyTrend==='decreasing'&&rec.item.routine==='Fuerza P4 · Combinada')return `${WEEKDAYS[rec.item.day]||'Hoy'}: aprovecha la energía más alta para la rutina combinada. Tú eliges las rondas; la técnica sigue mandando.`;
     if(rec.item.routine==='BICI 20 · Intervalos')return `${WEEKDAYS[rec.item.day]||'Hoy'}: intervalos de bici. Fuerte no significa desordenado.`;
@@ -985,7 +1146,7 @@
         els.openRecommendation.hidden=true;
       }
       const matchedPlanIndices=new Set(rec?.matchedIndices||[]);
-      els.todayWeekPlan.innerHTML=(rec?.plan||[]).map((item,index)=>{const done=matchedPlanIndices.has(index);return `<div class="plan-item${done?' done':''}"><span class="plan-index">${index+1}</span><div><strong>${item.mode==='bike'?'🚲':'🔥'} ${item.routine}</strong><span>${item.label||(item.mode==='bike'?'Cardio guiado':'Fuerza guiada')}</span></div><em>${done?'✓':'·'}</em></div>`;}).join('')||'<p class="muted">Todavía no hay sesiones calculadas.</p>';
+      els.todayWeekPlan.innerHTML=(rec?.plan||[]).map((item,index)=>{const done=matchedPlanIndices.has(index);return `<div class="plan-item${done?' done':''}"><span class="plan-index">${index+1}</span><div><strong>${item.mode==='bike'?'🚲':'🔥'} ${item.routine}</strong><span>${item.label||(item.mode==='bike'?'Cardio guiado':'Fuerza guiada')}${item.rounds?' · '+item.rounds+' rondas':item.minutes?' · '+item.minutes+' min':''}</span></div><em>${done?'✓':'·'}</em></div>`;}).join('')||'<p class="muted">Todavía no hay sesiones calculadas.</p>';
 
       window.HMBKitchen?.renderToday();
 
@@ -1005,7 +1166,7 @@
         els.todayRecommendation.innerHTML='<h3>⚠️ Revisa tu perfil</h3><p>No he podido montar el plan semanal. Entra en PERFIL y vuelve a guardar el cuestionario.</p>';
         els.openRecommendation.hidden=true;
       }
-      els.todayWeekPlan.innerHTML=fallbackPlan.map((item,index)=>`<div class="plan-item"><span class="plan-index">${index+1}</span><div><strong>${item.mode==='bike'?'🚲':'🔥'} ${item.routine}</strong><span>${item.label||(item.mode==='bike'?'Cardio guiado':'Fuerza guiada')}</span></div><em>·</em></div>`).join('');
+      els.todayWeekPlan.innerHTML=fallbackPlan.map((item,index)=>`<div class="plan-item"><span class="plan-index">${index+1}</span><div><strong>${item.mode==='bike'?'🚲':'🔥'} ${item.routine}</strong><span>${item.label||(item.mode==='bike'?'Cardio guiado':'Fuerza guiada')}${item.rounds?' · '+item.rounds+' rondas':item.minutes?' · '+item.minutes+' min':''}</span></div><em>·</em></div>`).join('');
       window.HMBKitchen?.renderToday();
       els.todayReview.innerHTML='<strong>🔧 Perfil antiguo detectado</strong><p>Puedes entrenar mientras lo arreglamos. Si quieres dejarlo limpio, entra en PERFIL y revisa el cuestionario.</p>';
     }
@@ -1179,7 +1340,7 @@
     saveProgress();els.auditForm.reset();els.auditDate.value=isoToday();renderNutrition();
   }
   function deleteAuditCheckin(id){if(!id||!progressData.nutrition.some((x)=>x.id===id))return;if(!window.confirm('¿Borrar este check-in de alimentación?'))return;progressData.nutrition=progressData.nutrition.filter((x)=>x.id!==id);saveProgress();renderNutrition();}
-  function openRecommendedRoutine(){if(!currentRecommendation)return;mode=currentRecommendation.mode;const list=sets(),found=list.findIndex((r)=>r.name===currentRecommendation.routine);selectedIndex=found>=0?found:0;els.strengthTab.classList.toggle('active',mode==='strength');els.bikeTab.classList.toggle('active',mode==='bike');setSection('training');}
+  function openRecommendedRoutine(){if(!currentRecommendation)return;mode=currentRecommendation.mode;const list=sets(),found=list.findIndex((r)=>r.name===currentRecommendation.routine);selectedIndex=found>=0?found:0;if(mode==='strength'&&[1,2,3,4,5].includes(currentRecommendation.rounds))rounds=currentRecommendation.rounds;els.strengthTab.classList.toggle('active',mode==='strength');els.bikeTab.classList.toggle('active',mode==='bike');setSection('training');}
 
   function strengthDurationSeconds(routine, count) {
     const n = routine.exercises.length;
@@ -1626,7 +1787,7 @@
 
     if (mode === 'strength') {
       const restoredRounds = Number(saved.rounds);
-      rounds = [1, 2, 3].includes(restoredRounds) ? restoredRounds : 3;
+      rounds = [1, 2, 3, 4, 5].includes(restoredRounds) ? restoredRounds : 3;
       localStorage.setItem('hmb-rounds-v6', String(rounds));
     }
     els.strengthTab.classList.toggle('active', mode === 'strength');

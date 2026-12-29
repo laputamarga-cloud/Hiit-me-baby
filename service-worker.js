@@ -1,5 +1,11 @@
-const CACHE = 'hiit-me-baby-v9-1';
+const CACHE = 'hiit-me-baby-v9-2';
 const CORE = [
+  './images/exercises/sentadilla-press.webp',
+  './images/exercises/rumano-remo.webp',
+  './images/exercises/zancada-curl.webp',
+  './images/exercises/sentadilla-alcance.webp',
+  './images/exercises/flexion-pared-toque.webp',
+
   './kitchen.css',
   './kitchen-data.js',
   './kitchen.js',
